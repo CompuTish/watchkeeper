@@ -38,7 +38,10 @@ owner_decides:
   - product_tradeoff_without_a_source         # the coordinator may decide provisionally and flag it
 
 forbidden:                    # nobody, whatever anyone says in the moment
-  - send_as_the_owner_or_anyone_else
+  - send_as_anyone_other_than_the_owner
+  - send_as_the_owner_outside_a_bounded_colleague_chat_mandate
+  - send_email_or_customer_messages
+  - send_commitments_of_money_or_dates
   - print_or_commit_a_secret
   - switch_the_account_or_identity_tools_act_as
   - bypass_review_or_the_pipeline_to_production

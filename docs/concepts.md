@@ -17,11 +17,7 @@ coordinator and the log.
 
 ## The cast
 
-**The owner** is the person in charge, usually you. The owner sets goals,
-writes down what the coordinator may decide alone, and keeps the decisions that
-should never be delegated: anything sent to customers or colleagues, anything
-touching customer data, credentials, billing, or a new production release. The
-owner is often absent, and the design assumes it.
+**The owner** is the person in charge, usually you. The owner sets goals and writes down what the coordinator may decide alone. Outward-facing communication, customer data, credentials, billing, and production releases start with the owner. A dated, bounded mandate may delegate an owner decision; forbidden actions remain forbidden. The owner is often absent, and the design assumes it.
 
 **A lane** is one agent working on one piece of work. It has a short upper-case
 name (`ALPHA`, `CHECKOUT`, `NOTIFICATIONS`), its own branch and working copy,

@@ -56,8 +56,7 @@ The second design kept the principles and threw away most of the parts:
 | Event watcher, operating-system watchdog, and in-session prompts | One blocking reader plus the owner's watcher tick |
 
 It turned out to be just as effective, and much easier to run, inspect, and
-explain. Its own biggest lesson, that a parked lane can only be woken by a
-person, isn't something more machinery would have fixed.
+explain. Its own biggest lesson was that a log post cannot wake a parked lane. A person or the agent tool must resume it; the coordinator can use that tool where supported.
 
 ## Roadmap
 

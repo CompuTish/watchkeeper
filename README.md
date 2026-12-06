@@ -14,7 +14,7 @@ written down in plain Markdown files, plus a small command that keeps those
 files honest. Any agent that can read a file, write a file, and run a shell
 command can take part.
 
-> **Status: first release.** This is a starting kit, not a finished product. It
+> **Status: early release (0.2.0).** This is a starting kit, not a finished product. It
 > is deliberately small, and it will grow over the coming days and weeks.
 > Reports of what works and what doesn't are very welcome.
 
@@ -48,8 +48,7 @@ then may the lane take the lock, by writing its status file. When it finishes,
 it posts `RELEASED`. The coordinator checks the result for itself and closes
 the case with `ACCEPTED+RELEASED`. Then the next lane goes.
 
-The coordinator drafts messages to customers and colleagues but never sends
-them. Anything that leaves the building goes through you.
+Draft by default. Only the coordinator may send colleague chat replies covered by an active owner mandate, following the acknowledge, investigate, answer protocol. Email, customer messages, and commitments of money or dates stay drafts.
 
 If the agent tool you run it in can reach your code, chat, email, documents,
 and board, the coordinator reads those on each watch too. When something needs
@@ -162,7 +161,9 @@ The docs are in teaching order. Each builds on the one before.
 10. [The full variant](docs/v2-full-variant.md): the larger first design, and why this one replaced it.
 
 The [templates](templates/) folder has the prompts: coordinator, lane, common
-rules, watcher tick, owner update, handover, and review.
+rules, watcher tick, owner update, handover, review (with a claim-check
+variant), and an owner-away kit for colleagues covering while the owner is
+unreachable.
 
 ## Where this came from
 

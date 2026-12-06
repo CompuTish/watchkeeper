@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.0 (6 December 2026)
+
+Lessons from two more weeks of daily use, including running a project while
+its owner prepared to be away.
+
+- Liveness: the coordinator resumes parked lanes itself when the lanes' agent
+  tool allows it; lanes have an explicit done state; jobs you don't own get a
+  grace period before being called missed; readers start through the
+  harness, never detached.
+- Working with the outside world: sweep bounds come from the clock on every
+  tick; delegated replies under a written mandate (acknowledge, investigate,
+  answer from evidence); helping people who run operations by hand.
+- Review prompt: a claim-check variant, with a separate wording pass and
+  `[POLICY]` placeholders for the owner's choices.
+- New template: an owner-away kit for colleagues covering while the owner is
+  unreachable.
+- Eleven new entries in the lessons catalogue.
+
 ## 0.1.0 (25 November 2026)
 
 First public release: the protocol and a starter kit.

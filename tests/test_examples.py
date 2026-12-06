@@ -82,7 +82,8 @@ class CommandRunsAsAModule(unittest.TestCase):
         run = subprocess.run([sys.executable, "-m", "watchkeeper", "--version"], capture_output=True, text=True,
                              env=dict(os.environ, PYTHONPATH=str(REPO)), timeout=30)
         self.assertEqual(run.returncode, 0)
-        self.assertIn("watchkeeper 0.1.0", run.stdout)
+        from watchkeeper import __version__
+        self.assertIn(f"watchkeeper {__version__}", run.stdout)
 
 
 if __name__ == "__main__":

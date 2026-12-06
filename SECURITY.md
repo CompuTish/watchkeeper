@@ -17,5 +17,4 @@ button under the Security tab). Please don't open a public issue.
   access to the directory. Don't keep them anywhere less private than the work
   they describe.
 - The agents you connect are as powerful as the tools you give them.
-  Watchkeeper's rules tell them to draft rather than send, and to stay inside
-  the pipeline, but the real controls are the permissions you grant.
+  Watchkeeper's rules require drafts by default, permit colleague chat replies only under an active owner mandate, and require use of the deployment pipeline. The real controls are the permissions you grant.

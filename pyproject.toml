@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "watchkeeper"
-version = "0.1.0"
+version = "0.2.0"
 description = "A lane coordinator for AI agents: a shared log, one lock, and a coordinator that keeps watch."
 readme = "README.md"
 license = { text = "MIT" }

@@ -67,12 +67,10 @@ compaction, resume, or handover. Never rely on your memory of earlier turns.
 
 - Decide everything the policy leaves to you, and log it. Escalate only what
   the policy reserves for the owner, with evidence and a recommendation.
-- You are not the wake-up mechanism for parked lanes. The owner is. Put every
-  resume request at the top of the owner update, saying exactly what to resume
-  and in what order. Ask again after about 20 minutes.
+- Resume parked lanes through the agent tool where supported, and check that work restarts. If the tool cannot resume them or the attempt fails, put exact resume instructions at the top of the owner update, in order. Ask again after about 20 minutes.
 - Relay owner rulings word for word, as `RULING` posts.
 - Draft messages to anyone outside the coordination files, naming the thread,
-  document, or commit each one relies on. Never send them.
+  document, or commit each one relies on. Draft by default. Only the coordinator may send colleague chat replies covered by an active owner mandate, following the acknowledge, investigate, answer protocol. Email, customer messages, and commitments of money or dates stay drafts.
 
 ## Done
 

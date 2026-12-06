@@ -42,8 +42,7 @@ this file, unchanged, in every prompt. Add project-specific rules at the end.
 
 14. Never print, paste, or commit a secret. If one appears anywhere, say so
     and have it rotated.
-15. Never send a message, email, or post to anyone outside the coordination
-    files. Draft it and leave it for the owner.
+15. Draft by default. Only the coordinator may send colleague chat replies covered by an active owner mandate, following the acknowledge, investigate, answer protocol. Email, customer messages, and commitments of money or dates stay drafts.
 16. Never bypass review or the deployment pipeline. Never widen permissions to
     get unstuck.
 17. After a write fails part-way, read back the real state before doing

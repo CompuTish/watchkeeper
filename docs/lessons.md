@@ -68,16 +68,28 @@ its author re-posts it.* (Tested.)
 
 **Admission mistaken for a wake-up.** A lane admitted in advance sat idle
 because nothing told it that its turn had come. *Rule: entry needs
-an explicit `ENTRY OPEN`, and the owner must resume a parked lane.*
+an explicit `ENTRY OPEN`, and a parked lane needs a separate resume through the agent tool or the owner.*
 
 **Parked lanes.** Lanes that had parked themselves couldn't be woken by any
 post. The environment sat idle while the lane holding the slot slept. *Rule:
-the owner is the wake-up mechanism. Resume requests go at the top of the owner
-update, and slots go to lanes that are awake.* (See [liveness](liveness.md).)
+the coordinator resumes parked lanes where the agent tool supports it. Otherwise, resume requests go at the top of the owner update. Slots go to lanes that are awake.* (See [liveness](liveness.md).)
 
 **Watchers that multiplied.** Duplicate and orphaned readers from old sessions
 raced or woke nobody. *Rule: exactly one reader, started by the coordinator's
 own harness.*
+
+**A reader detached by hand.** A reader was detached with `&` or `disown`, outside the harness. A process count also included the wrapping shell and overstated the number of readers. *Rule: start the reader through the harness's background
+facility, and count the reader process itself.*
+
+**Waiting for a person to wake a lane the coordinator could wake.** Parked
+lanes waited for the owner, although the agent tool could resume a session
+with a message from the command line. *Rule: if the tool allows it, the
+coordinator resumes the lane itself, says what changed, and checks the lane
+really started. Otherwise it asks the owner.* (See [liveness](liveness.md).)
+
+**A finished lane flagged as stalled.** The idle check counted minutes since
+activity and couldn't tell a lane that had finished from one that was stuck.
+*Rule: record each lane's state on its board card, including done after verification. Before treating a silence report as a stall, check that state and skip finished lanes. The readers report posting silence; they do not track completion.*
 
 ## Deciding
 
@@ -111,6 +123,18 @@ and treat a second failure as a `HOLD`.*
 would build on it. When the first failed, the order had to flip. *Rule:
 re-plan in one post to every affected lane, and ask each to acknowledge it.*
 
+**A small finding that would have cost an approval.** A reviewer approved an
+exact commit and noted one minor wording problem. Fixing it before merging
+would have meant a new commit, and so a new review. *Rule: approvals are for an
+exact commit, and merges check that commit. Record non-blocking findings as follow-up work if merging the approved commit. If you fix one first, obtain approval for the new commit.*
+
+**A missed job that wasn't missed.** A colleague's scheduled job was checked a
+few minutes after its start time, judged missing, and redone by the
+coordinator. The job had simply started late, and posted its result a minute
+later. *Rule: check the job's run state and completion signal, and allow a grace period after expected completion. Before redoing its work, establish that the original job cannot still write to the same destination. If
+you got it wrong, correct it at once in the same place, and check that the two
+of you didn't overwrite each other.*
+
 **Rigour out of proportion.** Verification tooling became the critical path,
 and releases waited on flaky checks rather than real faults. *Rule:
 proportionate rigour. Never weaken an assertion about the product, never let
@@ -135,6 +159,20 @@ every "all of these" check first proves there is at least one.*
 recalled instead of looked up, and were wrong. *Rule: query the system that
 knows.*
 
+**A note that outlived its ruling.** An access expiry was recorded in an early note. A later ruling changed it, but the old note was
+repeated to the owner as fact. *Rule: before restating a fact from your notes,
+check it against the live system. When a ruling changes a fact, mark the old
+note as replaced.*
+
+**A wrong premise in the coordinator's own brief.** The coordinator gave a
+reviewer its own summary of how some code behaved, and the summary was wrong.
+The reviewer read the code and caught it. *Rule: give reviewers the sources,
+the owner's exact question, and a numbered list of claims to check from
+scratch, not your conclusions. Check facts and wording in separate passes.*
+
+**A practice run on the real system.** Someone rehearsed a procedure against
+the live system. *Rule: identify the first step with a durable effect before rehearsing, and stop before it. Use a test environment if that boundary is uncertain. Compare the relevant state before and after, and report the result.*
+
 ## The outside world
 
 **A paraphrased answer.** A colleague's reply was summarised, and the summary
@@ -143,12 +181,31 @@ said something they hadn't. *Rule: relay rulings word for word.*
 **A future-dated sweep.** A chat sweep used a lower bound in the future and
 missed a message. *Rule: compute sweep bounds from the clock.*
 
+**A bound advanced by hand.** The coordinator added a fixed step to the
+previous sweep's bound instead of reading the clock. The bound crept ahead of
+real time, and every sweep for a whole night searched the future and found
+nothing. *Rule: compute the bound from the clock on every sweep. Treat a long
+run of empty sweeps as a reason to check the bound.*
+
+**An assistant in the wrong workspace.** A colleague asked their assistant for
+a routine operation in a session that hadn't loaded the procedure. It
+improvised one, invented prices and a product, and offered to connect an
+unrelated payment service. *Rule: make the right workspace unmistakable in the
+guide, recognise invented specifics, and never connect a new service on an
+assistant's suggestion.*
+
+**A console that allowed more than the policy.** A guide told people what not
+to do in an administrator console, but not what the console could do, so its
+limits were unclear in both directions. *Rule: describe what the tool can do
+and what people are asked to do as separate things, and let the owner set the
+policy.*
+
 **A reply in the wrong thread.** *Rule: reply in the thread of the person's own
 latest message.*
 
 **A guessed address.** *Rule: use only confirmed addresses.*
 
-**Anything outward-facing.** *Rule: draft, never send.*
+**Anything outward-facing.** *Rule: draft by default; send only colleague chat replies an active owner mandate covers.*
 
 ## The machine itself
 

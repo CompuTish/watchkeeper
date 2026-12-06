@@ -117,11 +117,10 @@ yourself.
 You are still in charge. Day to day, that means:
 
 - **Read the owner update**, which starts with anything that needs you.
-- **Resume parked lanes** when asked. Only you can, and the update tells you
-  which ones, in what order. See [liveness](liveness.md).
+- **Resume parked lanes** when the coordinator cannot do so through the agent tool. The update tells you which ones, in what order. See [liveness](liveness.md).
 - **Answer the questions only you can answer.** Each comes with a
   recommendation.
-- **Send the drafts** you are happy with. Nothing goes out otherwise.
+- **Send the drafts** you are happy with. Draft by default. Only the coordinator may send colleague chat replies covered by an active owner mandate, following the acknowledge, investigate, answer protocol. Email, customer messages, and commitments of money or dates stay drafts.
 
 Check `wk status` and `wk lint` whenever you like. They are read-only.
 

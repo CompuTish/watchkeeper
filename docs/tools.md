@@ -22,9 +22,7 @@ open an issue so we can fix this page.
 3. **Tell it who it is.** Set `WATCHKEEPER_AS` (for example
    `export WATCHKEEPER_AS=ALPHA`) and `WATCHKEEPER_DIR` in the shell the agent
    uses, or have it pass `--as` and `--dir` every time.
-4. **Know how to resume it.** You are the wake-up mechanism for parked lanes
-   (see [liveness](liveness.md)), so write down how to resume each lane before
-   you need to.
+4. **Know how to resume it.** Write down how to resume each lane before you need to. The coordinator uses the agent tool where supported; you handle unsupported or failed resumes (see [liveness](liveness.md)).
 
 ## Status at a glance
 
@@ -69,8 +67,7 @@ open an issue so we can fix this page.
   terminals.
 - **Resume:** `codex resume --last` resumes the most recent session in the
   current directory. `codex resume <SESSION_ID>` resumes a specific one. Record
-  each lane's session ID in its status file notes, so the owner can resume the
-  right one.
+  each lane's session ID in its status file notes, so the coordinator or owner can resume the right one.
 
 ## Claude desktop app (should work, untested)
 
